@@ -1,0 +1,321 @@
+[
+    {
+        "id": "b1e2a3f4c5d6e7f8",
+        "type": "tab",
+        "label": "Charts",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "inject_start",
+        "type": "inject",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "charts inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 140,
+        "wires": [
+            [
+                "a60a5bee441bc640"
+            ]
+        ]
+    },
+    {
+        "id": "function_format",
+        "type": "function",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "format to chart",
+        "func": "let rows = msg.payload;\n\nif (!rows || rows.length === 0) {\n    node.warn(\"No data from database\");\n    return null;\n}\n\nlet labels = [];\nlet wins = [];\nlet losses = [];\n\nfor (let row of rows) {\n    labels.push(row.team_name);\n    wins.push(row.total_wins);\n    losses.push(row.total_losses);\n}\n\nmsg.payload = [\n    {\n        series: [\"Wins\", \"Losses\"],\n        data: [wins, losses],\n        labels: labels\n    }\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 140,
+        "wires": [
+            [
+                "chart_node",
+                "1dd2ec25ba833bab"
+            ]
+        ]
+    },
+    {
+        "id": "chart_node",
+        "type": "ui_chart",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "Wins and Losses Chart",
+        "group": "dashboard_group",
+        "order": 0,
+        "width": "20",
+        "height": "20",
+        "label": "Wins and Losses",
+        "chartType": "horizontalBar",
+        "legend": "true",
+        "xformat": "auto",
+        "interpolate": "linear",
+        "nodata": "No data",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "8",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#4caf50",
+            "#f44336",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 850,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a60a5bee441bc640",
+        "type": "postgresql",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "wins and losses sql",
+        "query": "SELECT team_name, total_wins, total_losses FROM team_stats",
+        "postgreSQLConfig": "e7c6de5c526a6164",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 370,
+        "y": 140,
+        "wires": [
+            [
+                "function_format"
+            ]
+        ]
+    },
+    {
+        "id": "1dd2ec25ba833bab",
+        "type": "debug",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "chart debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "0a6852885bf0c81c",
+        "type": "inject",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "charts inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 320,
+        "wires": [
+            [
+                "70eee9da0adf0386"
+            ]
+        ]
+    },
+    {
+        "id": "8871db3cb9c5c0fc",
+        "type": "function",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "format to chart",
+        "func": "const rows = msg.payload || [];\nif (!rows.length) {\n    node.warn(\"Nenhum dado retornado do banco.\");\n    return null;\n}\n\nconst labels = [];\nconst percentage = [];\n\nfor (const r of rows) {\n    labels.push(r.team_name);\n\n    let v = parseFloat(String(r.win_percentage).replace('%', ''));\n    if (isNaN(v)) v = 0;\n    percentage.push(v);\n}\n\nmsg.payload = [\n  {\n    series: [\"Win %\"],     \n    data: [percentage],           \n    labels: labels         \n  }\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 320,
+        "wires": [
+            [
+                "65d1e11fab6339f3",
+                "a5cc3581dfb0c7c3"
+            ]
+        ]
+    },
+    {
+        "id": "65d1e11fab6339f3",
+        "type": "ui_chart",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "Percentage Chart",
+        "group": "dashboard_group",
+        "order": 0,
+        "width": "20",
+        "height": "20",
+        "label": "Win Percentage",
+        "chartType": "horizontalBar",
+        "legend": "true",
+        "xformat": "auto",
+        "interpolate": "linear",
+        "nodata": "No data",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": true,
+        "useUTC": false,
+        "colors": [
+            "#0000ff",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 830,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "70eee9da0adf0386",
+        "type": "postgresql",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "win percentage sql",
+        "query": "SELECT team_name, win_percentage FROM team_stats",
+        "postgreSQLConfig": "e7c6de5c526a6164",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 370,
+        "y": 320,
+        "wires": [
+            [
+                "8871db3cb9c5c0fc"
+            ]
+        ]
+    },
+    {
+        "id": "a5cc3581dfb0c7c3",
+        "type": "debug",
+        "z": "b1e2a3f4c5d6e7f8",
+        "name": "chart debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "dashboard_group",
+        "type": "ui_group",
+        "name": "",
+        "tab": "dashboard_tab",
+        "order": 1,
+        "disp": true,
+        "width": "20",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e7c6de5c526a6164",
+        "type": "postgreSQLConfig",
+        "name": "nbaStats",
+        "host": "localhost",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "nbaStats",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "postgres",
+        "userFieldType": "str",
+        "password": "@ysn6.DB",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "dashboard_tab",
+        "type": "ui_tab",
+        "name": "Charts",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e1d5c1fbe289ca5b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-postgresql": "0.15.4"
+        }
+    }
+]

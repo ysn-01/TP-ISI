@@ -1,0 +1,145 @@
+[
+    {
+        "id": "9358a583f9a2185e",
+        "type": "tab",
+        "label": "Games",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "11680acbe74f2ae5",
+        "type": "inject",
+        "z": "9358a583f9a2185e",
+        "name": "games inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "d8b4f34bf3faafa8"
+            ]
+        ]
+    },
+    {
+        "id": "bb2a6ee7e1ecf0ba",
+        "type": "ui_table",
+        "z": "9358a583f9a2185e",
+        "group": "6a0feead7f43cd10",
+        "name": "games",
+        "order": 1,
+        "width": "30",
+        "height": "10",
+        "columns": [],
+        "outputs": 0,
+        "cts": false,
+        "x": 570,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "36d1435bfec70338",
+        "type": "debug",
+        "z": "9358a583f9a2185e",
+        "name": "games debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d8b4f34bf3faafa8",
+        "type": "postgresql",
+        "z": "9358a583f9a2185e",
+        "name": "games sql",
+        "query": "SELECT * FROM public.games",
+        "postgreSQLConfig": "e7c6de5c526a6164",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 390,
+        "y": 120,
+        "wires": [
+            [
+                "bb2a6ee7e1ecf0ba",
+                "36d1435bfec70338"
+            ]
+        ]
+    },
+    {
+        "id": "6a0feead7f43cd10",
+        "type": "ui_group",
+        "name": "Games",
+        "tab": "6835ce2351aa7cb9",
+        "order": 1,
+        "disp": true,
+        "width": "30",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "e7c6de5c526a6164",
+        "type": "postgreSQLConfig",
+        "name": "nbaStats",
+        "host": "localhost",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "nbaStats",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "postgres",
+        "userFieldType": "str",
+        "password": "@ysn6.DB",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "6835ce2351aa7cb9",
+        "type": "ui_tab",
+        "name": "Games",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "2b180f9c3e4acf74",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-ui-table": "0.4.5",
+            "node-red-contrib-postgresql": "0.15.4",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

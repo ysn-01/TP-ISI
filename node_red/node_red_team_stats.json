@@ -1,0 +1,145 @@
+[
+    {
+        "id": "40fe67a774e39f72",
+        "type": "tab",
+        "label": "Team Stats",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9d3c6b7c67416454",
+        "type": "inject",
+        "z": "40fe67a774e39f72",
+        "name": "team stats inject",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 100,
+        "wires": [
+            [
+                "dc363b9f78e350ea"
+            ]
+        ]
+    },
+    {
+        "id": "dc363b9f78e350ea",
+        "type": "postgresql",
+        "z": "40fe67a774e39f72",
+        "name": "team stats sql",
+        "query": "SELECT * FROM public.team_stats",
+        "postgreSQLConfig": "e7c6de5c526a6164",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 420,
+        "y": 100,
+        "wires": [
+            [
+                "be7dbd4a76aa4334",
+                "19946634437d0328"
+            ]
+        ]
+    },
+    {
+        "id": "be7dbd4a76aa4334",
+        "type": "ui_table",
+        "z": "40fe67a774e39f72",
+        "group": "4ce3f656145abd4e",
+        "name": "team stats",
+        "order": 0,
+        "width": "30",
+        "height": "10",
+        "columns": [],
+        "outputs": 0,
+        "cts": false,
+        "x": 650,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "19946634437d0328",
+        "type": "debug",
+        "z": "40fe67a774e39f72",
+        "name": "team stats debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 670,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "e7c6de5c526a6164",
+        "type": "postgreSQLConfig",
+        "name": "nbaStats",
+        "host": "localhost",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "nbaStats",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "postgres",
+        "userFieldType": "str",
+        "password": "@ysn6.DB",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "4ce3f656145abd4e",
+        "type": "ui_group",
+        "name": "Team Stats",
+        "tab": "9a79fb0bc60d8c03",
+        "order": 1,
+        "disp": true,
+        "width": "30",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "9a79fb0bc60d8c03",
+        "type": "ui_tab",
+        "name": "Team Stats",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "06aed6aec66553d3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-postgresql": "0.15.4",
+            "node-red-node-ui-table": "0.4.5",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
